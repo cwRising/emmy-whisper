@@ -4,3 +4,4 @@ __pycache__/
 results/*.json
 !results/.gitkeep
 emmy_whisper_golden.json
+build/

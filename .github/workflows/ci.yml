@@ -1,0 +1,17 @@
+name: native
+# CPU-only checks on every push: build the C/C++ front end, test it against an independent NumPy/librosa port of
+# Whisper's preprocessing, and run the CUDA kernel's code on the CPU against the C++ reference.
+on: [push, pull_request]
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy librosa pytest
+      - run: make all
+      - run: make emulate
+      - run: make test
+      - run: python -m py_compile emmy_whisper/*.py scripts/*.py

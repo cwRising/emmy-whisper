@@ -16,17 +16,8 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from emmy_whisper.common import BACKENDS, DTYPES, compare, compile_module, load_whisper, print_records, run_target, save
+from emmy_whisper.pipeline import EncoderOnly
 
-
-class EncoderOnly(torch.nn.Module):
-    """The encoder as a plain tensor -> tensor function, so every backend sees the same graph."""
-
-    def __init__(self, encoder):
-        super().__init__()
-        self.encoder = encoder
-
-    def forward(self, input_features):
-        return self.encoder(input_features).last_hidden_state
 
 
 def main():
