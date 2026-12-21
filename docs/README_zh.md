@@ -1,3 +1,5 @@
+<img alt="Emmy × Whisper" src="../assets/logo.svg" width="96">
+
 # Emmy × Whisper（中文说明）
 
 **让语音识别通过开源 ML 编译器运行，并在它声称支持的每一种语言上验证结果。**

@@ -1,8 +1,11 @@
 <div align="center">
 
-# Emmy × Whisper
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+  <img alt="Emmy × Whisper: speech recognition through an open ML compiler" src="assets/banner-light.svg" width="640">
+</picture>
 
-**Speech recognition through an open ML compiler, verified in every language it claims to speak.**
+**Verified in every language it claims to speak.**
 
 [![native](https://github.com/cwRising/emmy-whisper/actions/workflows/ci.yml/badge.svg)](https://github.com/cwRising/emmy-whisper/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
