@@ -1,0 +1,39 @@
+# Plan
+
+## Stage 1: encoder, static shapes
+
+Compile `WhisperEncoder` whole through `torch.compile(backend="emmy", dynamic=False)` for tiny, small, medium and
+large-v3, at fp16 and bf16, batch 1 and 8. Record compile success, error against eager (read against the eager
+fp16-vs-fp32 gap), and latency against eager and Inductor. File every failure upstream with a minimal reproducer.
+
+## Stage 2: blocks
+
+Check the conv front end, an encoder block and a decoder block (1 and 8 query tokens, cross-attention over 1500
+frames) on their own, the way Emmy's goldens check LLM layers. Write the traced graphs into an Emmy golden and run
+`emmy run --golden ... --bench` so the numbers line up with Emmy's own kernel measurements.
+
+## Stage 3: end to end
+
+Transcribe LibriSpeech clips (then a Chinese test set) with the compiled encoder. Report WER, the share of
+transcripts identical to eager, and real-time factor.
+
+## Stage 4: decoder with a static cache
+
+The decoder's KV cache grows every step, which Emmy's static-shape backend cannot follow as is. Options to try, in
+order: a fixed-size static cache (Transformers `cache_implementation="static"`), one compiled program per decode
+bucket, and Emmy's serving-twin path used for LLM decoders.
+
+## Stage 5: upstream
+
+An Emmy recipe or golden for Whisper, fixes for the issues found, and a write-up in English and Chinese.
+
+## GPU budget (estimate)
+
+| Work | GPU | Hours |
+|---|---|---|
+| Stages 1-3: 4 sizes x 2 dtypes x 2 batch sizes, repeated runs | RTX 4090 | ~120 |
+| Stages 1-3: same matrix | RTX 5090 | ~120 |
+| Stage 4: decoder experiments, debugging, Emmy rebuilds | RTX 5090 | ~150 |
+| Stage 5: golden recording and tuning (`emmy run --tune`) | RTX 4090 + 5090 | ~60 |
+
+Hours times CloudRift's current hourly rates gives the credit request; check https://www.cloudrift.ai/pricing.

@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.venv/
+results/*.json
+!results/.gitkeep
+emmy_whisper_golden.json

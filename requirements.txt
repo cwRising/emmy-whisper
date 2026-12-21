@@ -1,0 +1,6 @@
+# Emmy's compile extra pins torch, transformers (5.19.x), cppyy and llvmlite.
+emmy-ml[compile]>=0.3.27
+datasets
+soundfile
+librosa
+jiwer
