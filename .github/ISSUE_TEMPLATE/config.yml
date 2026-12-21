@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Emmy compiler issues
+    url: https://github.com/cloudrift-ai/emmy/issues
+    about: Failures that reproduce without this repository belong upstream.

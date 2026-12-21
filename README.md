@@ -16,7 +16,7 @@
 [![Emmy](https://img.shields.io/badge/compiler-Emmy-6f42c1)](https://github.com/cloudrift-ai/emmy)
 ![Status](https://img.shields.io/badge/status-early%20%E2%80%94%20no%20GPU%20results%20yet-orange)
 
-[English](README.md) · [中文](docs/README_zh.md) · [Plan & GPU budget](docs/PLAN.md)
+[English](README.md) · [中文](docs/README_zh.md) · [Architecture](docs/ARCHITECTURE.md) · [Plan & GPU budget](docs/PLAN.md) · [Contributing](CONTRIBUTING.md)
 
 </div>
 
@@ -132,7 +132,21 @@ make emulate      # CUDA kernel code on CPU vs C++ reference
 ./build/ew_logmel speech.wav speech_mel.npy --n-mels 80
 ```
 
-On a GPU machine (Python 3.12+, CUDA toolkit):
+On a fresh GPU machine, one script checks the driver, Python and CUDA, installs what is missing, builds
+everything and runs the first two checks:
+
+```bash
+bash scripts/setup_gpu_box.sh
+```
+
+Or in Docker (CUDA 12.8, Python 3.12, builds for RTX 3090/4090/5090):
+
+```bash
+docker build -t emmy-whisper -f docker/Dockerfile .
+docker run --gpus all --rm -it -v "$PWD/results:/work/results" emmy-whisper bash run_all.sh
+```
+
+Step by step (Python 3.12+, CUDA toolkit):
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
@@ -220,12 +234,15 @@ emmy-whisper/
 │   ├── pipeline.py           compiled-encoder swap for generate()
 │   ├── frontend.py           CUDA front end wrapper
 │   └── native.py             ctypes bindings to the C/C++ library
-├── scripts/                  one script per stage, plus summarize.py
+├── scripts/                  one script per stage, summarize.py, setup_gpu_box.sh
 ├── tests/                    native tests and CUDA-on-CPU emulation
-├── docs/                     plan, GPU budget, Chinese README
+├── docs/                     architecture, plan and GPU budget, Chinese README
+├── docker/Dockerfile         CUDA 12.8 + Python 3.12 environment
+├── assets/                   logo and banners
 ├── results/                  JSON results and SUMMARY.md
 ├── Makefile  setup.py  run_all.sh  requirements.txt
-└── .github/workflows/ci.yml
+├── CONTRIBUTING.md  CHANGELOG.md
+└── .github/                  CI, issue and pull request templates
 ```
 
 ## Roadmap
@@ -248,7 +265,7 @@ multilingual evaluation multiplies that by the number of languages and utterance
 
 ## Contributing
 
-Issues and pull requests are welcome, especially runs on GPUs not listed here. When a backend fails, the result
+See [CONTRIBUTING.md](CONTRIBUTING.md). Issues and pull requests are welcome, especially runs on GPUs not listed here. When a backend fails, the result
 JSON holds the traceback; please open an issue with it, the command you ran, and `results/gpu.txt`.
 Failures that belong to Emmy are reported upstream at [cloudrift-ai/emmy](https://github.com/cloudrift-ai/emmy).
 

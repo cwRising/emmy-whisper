@@ -1,0 +1,42 @@
+name: Backend failure or accuracy regression
+description: A target failed to compile or run, or its error is well above the eager fp16-vs-fp32 baseline.
+labels: [backend-failure]
+body:
+  - type: dropdown
+    id: backend
+    attributes:
+      label: Backend
+      options: [emmy, inductor, cuda front end]
+    validations: {required: true}
+  - type: input
+    id: target
+    attributes:
+      label: Target and model
+      placeholder: "encoder_layer[0], openai/whisper-small, fp16"
+    validations: {required: true}
+  - type: textarea
+    id: command
+    attributes:
+      label: Command
+      render: bash
+    validations: {required: true}
+  - type: textarea
+    id: error
+    attributes:
+      label: Traceback or numbers
+      description: The `error` field of the result JSON, or max_abs_err/cosine next to the eager baseline.
+      render: text
+    validations: {required: true}
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment
+      description: Contents of results/environment.txt (or results/gpu.txt).
+      render: json
+    validations: {required: true}
+  - type: checkboxes
+    id: upstream
+    attributes:
+      label: Upstream
+      options:
+        - label: This reproduces with a single op or block outside this repository (then it belongs at cloudrift-ai/emmy too).
